@@ -198,8 +198,6 @@ footer.site .demo{font-size:12.5px;opacity:.7}
   .nav-call,.menu-btn{display:grid}
   .nav .btn .lg{display:none}.nav .btn .sm{display:inline}
   .nav.open{background:var(--noche)}
-  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;height:calc(100svh - 100%);overflow:auto;background:var(--noche);padding:8px 28px 28px;animation:drop .4s var(--ease)}
-  .nav.open ul a{display:block;padding:16px 0;font-size:26px;font-weight:600;font-stretch:88%;border-bottom:1px solid rgba(255,255,255,.1)}
   .nav.open .i-open{display:none}.nav.open .i-close{display:block}
   body.lock{overflow:hidden}
   .about-grid,.kit-grid,.c-grid{grid-template-columns:1fr}
@@ -208,6 +206,37 @@ footer.site .demo{font-size:12.5px;opacity:.7}
   .quotes{grid-template-columns:1fr}
   .q,.q+.q{padding:28px 0;border-left:0;border-bottom:1px solid var(--linea)}
 }
+/* menú móvil */
+.mpanel{display:none}
+@media (max-width:1020px){
+  .mpanel{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;height:calc(100svh - 100%);overflow:auto;background:var(--noche);color:#fff;padding:18px 24px 26px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease),visibility 0s .6s}
+  .mpanel::before{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(180deg,var(--noche) 0%,rgba(10,24,36,.82) 45%,rgba(10,24,36,.55) 100%),url(img/portada.jpg) 50% 60%/cover;pointer-events:none}
+  .nav.open .mpanel{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .6s var(--ease),visibility 0s}
+  .mlinks,.mfoot{position:relative;z-index:1}
+  .mlinks a{display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:27px;font-weight:600;font-stretch:88%;letter-spacing:-.02em;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .mlinks a i{font-style:normal;font-size:13px;font-weight:600;color:var(--agua);font-variant-numeric:tabular-nums;width:22px}
+  .mlinks a svg{width:20px;height:20px;margin-left:auto;color:rgba(255,255,255,.4);transition:transform .3s var(--ease),color .3s}
+  .mlinks a:active svg{transform:translateX(4px);color:#fff}
+  .nav.open .mlinks a{opacity:1;transform:none}
+  .nav.open .mlinks a:nth-child(1){transition-delay:.12s}.nav.open .mlinks a:nth-child(2){transition-delay:.17s}.nav.open .mlinks a:nth-child(3){transition-delay:.22s}.nav.open .mlinks a:nth-child(4){transition-delay:.27s}.nav.open .mlinks a:nth-child(5){transition-delay:.32s}.nav.open .mlinks a:nth-child(6){transition-delay:.37s}
+  .mfoot{margin-top:auto;padding-top:30px;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease) .1s,transform .5s var(--ease) .1s}
+  .nav.open .mfoot{opacity:1;transform:none;transition-delay:.42s}
+  .mfoot .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mfoot .btn{padding:14px 10px}
+  .mfoot p{margin-top:18px;font-size:14px;color:rgba(255,255,255,.75);line-height:1.5}
+  .mfoot p a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+  .nav.open .nav-call{opacity:0;pointer-events:none}
+}
+.btn-wa{background:#25d366;color:#08311a}
+.btn-wa svg{width:18px;height:18px}
+.btn-wa:hover{background:#3be07a}
+/* WhatsApp fijo */
+.wa{position:fixed;right:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:600;font-size:15px;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);opacity:0;transform:translateY(20px);animation:waIn .7s var(--ease) 1.4s forwards;transition:background .3s,transform .3s var(--ease)}
+.wa svg{width:26px;height:26px;flex:none}
+.wa:hover{background:#1fbe5b}
+@keyframes waIn{to{opacity:1;transform:none}}
+body.lock .wa{opacity:0!important;pointer-events:none}
+@media (max-width:760px){footer.site{padding-bottom:96px}.wa{right:16px;bottom:16px;width:58px;height:58px;padding:0;justify-content:center}.wa span{display:none}.wa svg{width:30px;height:30px}}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (max-width:760px){
   body{font-size:16px}
@@ -279,6 +308,23 @@ footer.site .demo{font-size:12.5px;opacity:.7}
       <svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h18M3 16h18"/></svg>
       <svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
+  </div>
+  <div class="mpanel" id="mpanel">
+    <nav class="mlinks" aria-label="Menú">
+      <a href="#nosotros"><i>01</i>Quiénes somos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#proyectos"><i>02</i>Trabajos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#proceso"><i>03</i>Cómo trabajamos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#equipamiento"><i>04</i>Equipamiento<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#opiniones"><i>05</i>Opiniones<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#presupuesto"><i>06</i>Presupuesto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+    <div class="mfoot">
+      <div class="row">
+        <a class="btn btn-wa" href="https://wa.me/59895415547?text=Hola%2C%20quiero%20consultar%20por%20una%20piscina." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+        <a class="btn btn-line" href="tel:+59895415547">Llamar</a>
+      </div>
+      <p>Lunes a sábado, de 8 a 18 h · Ciudad de la Costa<br><a href="https://www.instagram.com/piscinas_hogar_digennaro/" target="_blank" rel="noopener">@piscinas_hogar_digennaro</a></p>
+    </div>
   </div>
 </header>
 
@@ -496,6 +542,8 @@ footer.site .demo{font-size:12.5px;opacity:.7}
   </section>
 </main>
 
+<a class="wa" href="https://wa.me/59895415547?text=Hola%2C%20quiero%20consultar%20por%20una%20piscina." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Escribinos</span></a>
+
 <footer class="site">
   <div class="wrap">
     <div>Di Gennaro Piscinas &amp; Hogar · Ciudad de la Costa, Canelones · <a href="tel:+59895415547">095 415 547</a></div>
@@ -515,7 +563,7 @@ footer.site .demo{font-size:12.5px;opacity:.7}
     e.currentTarget.setAttribute('aria-expanded', open);
     document.body.classList.toggle('lock', open);
   });
-  $$('#menu a').forEach(a => a.addEventListener('click', closeMenu));
+  $$('#menu a, #mpanel a').forEach(a => a.addEventListener('click', closeMenu));
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
   $$('.rv').forEach(el => io.observe(el));
