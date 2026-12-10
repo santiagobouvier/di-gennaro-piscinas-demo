@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Di Gennaro Piscinas & Hogar | Piscinas llave en mano en la costa uruguaya (demo)</title>
+<meta name="description" content="Demo de página de inicio para Di Gennaro Piscinas & Hogar: piscinas llave en mano, instalación profesional y asesoramiento en Ciudad de la Costa y zonas costeras de Uruguay.">
+<meta name="theme-color" content="#06121f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/noche-deck-luna.jpg">
+<style>
+:root{
+  --noche:#06121f; --noche2:#0b1d31; --tinta:#12283f;
+  --agua:#44d3ec; --agua2:#9be9f6; --cloro:#d8f6fb;
+  --arena:#efe5d3; --arena2:#e2d3b8; --piedra:#b9a37f;
+  --texto:#0d1b2a; --gris:#5a6878;
+  --serif:"Instrument Serif", "Times New Roman", serif;
+  --sans:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--texto);background:var(--arena);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main,footer{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.serif{font-family:var(--serif);font-weight:400}
+em{font-style:italic}
+
+/* progreso */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--agua),var(--agua2));z-index:60}
+
+/* header */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .5s var(--ease),backdrop-filter .5s,box-shadow .5s,transform .5s var(--ease)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.nav.solid{background:rgba(6,18,31,.78);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(155,233,246,.12)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1;letter-spacing:.01em}
+.brand small{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--agua2);margin-top:4px}
+.nav ul{display:flex;gap:30px;list-style:none;color:rgba(255,255,255,.82);font-size:14.5px}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--agua);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;font-size:15px;padding:14px 22px;transition:transform .35s var(--ease),background .35s,color .35s,box-shadow .35s;cursor:pointer;border:0;font-family:inherit}
+.btn svg{width:18px;height:18px}
+.btn-agua{background:var(--agua);color:var(--noche);box-shadow:0 10px 30px -10px rgba(68,211,236,.7)}
+.btn-agua:hover{transform:translateY(-2px);background:var(--agua2)}
+.btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.nav .btn{padding:11px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;background:var(--noche)}
+.hero-media{position:absolute;inset:-6% 0 0 0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 62%;animation:kenburns 18s var(--ease) both}
+@keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(6,18,31,.55) 0%,rgba(6,18,31,0) 28%),
+  linear-gradient(90deg,rgba(6,18,31,.92) 0%,rgba(6,18,31,.55) 42%,rgba(6,18,31,.05) 75%),
+  linear-gradient(0deg,rgba(6,18,31,.85) 0%,rgba(6,18,31,0) 40%)}
+.caustics{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.22;
+  background:radial-gradient(60% 40% at 78% 82%,rgba(68,211,236,.55),transparent 70%);animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.12;transform:scale(1)}to{opacity:.3;transform:scale(1.06)}}
+.hero-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,9vh,110px)}
+.hero .eyebrow{color:var(--agua2);display:flex;align-items:center;gap:14px}
+.hero .eyebrow::before{content:"";width:42px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,8.6vw,138px);line-height:.92;letter-spacing:-.015em;margin:22px 0 26px;max-width:11ch}
+.hero h1 em{color:var(--agua2)}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);max-width:44ch;color:rgba(255,255,255,.84)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:54px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:rgba(255,255,255,.75);max-width:760px}
+.hero-meta b{display:block;color:#fff;font-weight:600;font-size:15px}
+.stars{color:#ffd37a;letter-spacing:2px}
+.hero-tag{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:clamp(48px,9vh,110px);z-index:3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;z-index:3;width:22px;height:36px;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;transform:translateX(-50%)}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* entrada hero */
+.in{opacity:0;transform:translateY(26px);animation:rise 1.1s var(--ease) forwards}
+.d1{animation-delay:.25s}.d2{animation-delay:.42s}.d3{animation-delay:.6s}.d4{animation-delay:.78s}.d5{animation-delay:.96s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* reveal al scrollear */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.rv.l2{transition-delay:.12s}.rv.l3{transition-delay:.24s}.rv.l4{transition-delay:.36s}
+
+/* ola divisoria */
+.wave{display:block;width:100%;height:70px;color:var(--arena)}
+
+/* manifiesto */
+.manifest{background:var(--arena);padding:clamp(70px,11vw,150px) 0 clamp(60px,9vw,120px)}
+.manifest .eyebrow{color:#2b7f93}
+.manifest h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,82px);line-height:1.02;letter-spacing:-.01em;max-width:18ch;margin-top:22px}
+.manifest h2 .w{display:inline-block;opacity:.16;transition:opacity .5s}
+.manifest h2 .w.on{opacity:1}
+.manifest h2 em{color:#1e8da5}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,90px);border-top:1px solid rgba(13,27,42,.15)}
+.fact{padding:26px 26px 0 0}
+.fact+.fact{padding-left:26px;border-left:1px solid rgba(13,27,42,.15)}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,64px);line-height:1;color:var(--tinta)}
+.fact span{display:block;margin-top:10px;font-size:14.5px;color:var(--gris);max-width:24ch}
+
+/* proyectos */
+.projects{background:var(--noche);color:#fff;position:relative}
+.projects-pin{height:420vh;position:relative}
+.projects-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.projects-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:38px}
+.projects-head .eyebrow{color:var(--agua2)}
+.projects-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1;margin-top:14px}
+.projects-head p{max-width:34ch;color:rgba(255,255,255,.66);font-size:15.5px}
+.counter{font-family:var(--serif);font-size:22px;color:var(--agua2);white-space:nowrap}
+.track{display:flex;gap:28px;padding-left:max(24px,calc((100vw - 1240px)/2));will-change:transform}
+.card{position:relative;flex:none;width:min(58vw,760px);height:min(56vh,540px);border-radius:22px;overflow:hidden;background:var(--noche2)}
+.card.tall{width:min(34vw,430px)}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,18,31,.82),rgba(6,18,31,0) 48%)}
+.card figcaption{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
+.card figcaption small{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--agua2)}
+.card figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.08;margin-top:6px}
+.card figcaption span{display:block;font-size:14px;color:rgba(255,255,255,.7);margin-top:6px;max-width:44ch}
+.card.end{display:flex;flex-direction:column;justify-content:flex-end;padding:34px;background:linear-gradient(160deg,#103252,#06121f);border:1px solid rgba(155,233,246,.18)}
+.card.end::after{display:none}
+.card.end b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1.05}
+.card.end p{color:rgba(255,255,255,.7);margin:14px 0 26px;max-width:32ch}
+.bar{height:2px;background:rgba(255,255,255,.12);margin-top:34px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--agua);transform-origin:0 50%;transform:scaleX(0)}
+
+/* proceso */
+.process{background:var(--arena);padding:clamp(80px,10vw,140px) 0}
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+.process-visual{position:sticky;top:110px;height:calc(100vh - 160px);max-height:720px;border-radius:26px;overflow:hidden;background:var(--tinta)}
+.process-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
+.process-visual img.on{opacity:1;transform:scale(1)}
+.process-visual .stamp{position:absolute;left:22px;top:22px;z-index:2;background:rgba(6,18,31,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.process-visual .stamp i{font-style:normal;color:var(--agua2)}
+.process .eyebrow{color:#2b7f93}
+.process h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1;margin:16px 0 18px}
+.process .intro{color:var(--gris);max-width:44ch;font-size:16.5px}
+.step{padding:clamp(54px,9vh,100px) 0;border-bottom:1px solid rgba(13,27,42,.13);opacity:.32;transition:opacity .6s var(--ease)}
+.step.on{opacity:1}
+.step:last-child{border-bottom:0}
+.step .n{font-family:var(--serif);font-size:20px;color:#1e8da5}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;margin:8px 0 12px}
+.step p{color:#3b4a5a;max-width:46ch}
+.step .mobile-img{display:none}
+.note{display:inline-block;margin-top:14px;font-size:13px;color:#2b7f93;background:rgba(68,211,236,.13);border-radius:999px;padding:6px 13px}
+
+/* llave en mano */
+.turnkey{position:relative;color:#fff;background:var(--noche);overflow:hidden}
+.turnkey-bg{position:absolute;inset:-12% 0;will-change:transform}
+.turnkey-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5}
+.turnkey::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,18,31,.96) 0%,rgba(6,18,31,.82) 45%,rgba(6,18,31,.35) 100%)}
+.turnkey .wrap{position:relative;z-index:2;padding:clamp(90px,12vw,170px) 0;display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.turnkey .eyebrow{color:var(--agua2)}
+.turnkey h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,88px);line-height:.98;margin:16px 0 22px}
+.turnkey h2 em{color:var(--agua2)}
+.turnkey p.lead{color:rgba(255,255,255,.75);max-width:42ch;font-size:17px}
+.kit{list-style:none;display:grid;gap:12px}
+.kit li{display:flex;gap:16px;align-items:center;padding:18px 22px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(155,233,246,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s,transform .4s var(--ease)}
+.kit li:hover{background:rgba(68,211,236,.12);transform:translateX(6px)}
+.kit svg{width:26px;height:26px;flex:none;color:var(--agua)}
+.kit b{display:block;font-weight:600}
+.kit span{display:block;font-size:13.5px;color:rgba(255,255,255,.62)}
+.kit-note{margin-top:16px;font-size:13px;color:rgba(255,255,255,.55)}
+
+/* opiniones */
+.reviews{background:var(--cloro);padding:clamp(80px,10vw,140px) 0}
+.reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.reviews .eyebrow{color:#2b7f93}
+.reviews h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1;margin-top:14px;max-width:14ch}
+.score{display:flex;align-items:center;gap:18px}
+.score b{font-family:var(--serif);font-weight:400;font-size:clamp(64px,7vw,104px);line-height:.9;color:var(--tinta)}
+.score span{font-size:14px;color:var(--gris)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.quote{background:#fff;border-radius:22px;padding:32px 30px;box-shadow:0 30px 60px -40px rgba(13,40,63,.45);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.quote p{font-family:var(--serif);font-size:23px;line-height:1.22;color:var(--tinta)}
+.quote footer{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gris)}
+.quote footer i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:linear-gradient(135deg,#1e8da5,#12283f)}
+.quote footer b{display:block;color:var(--texto);font-weight:600}
+
+/* presupuesto */
+.quote-sec{background:var(--noche);color:#fff;padding:clamp(80px,10vw,140px) 0;position:relative;overflow:hidden}
+.quote-sec::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(68,211,236,.18),transparent 65%)}
+.q-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,90px)}
+.quote-sec .eyebrow{color:var(--agua2)}
+.quote-sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,84px);line-height:.98;margin:16px 0 22px}
+.quote-sec h2 em{color:var(--agua2)}
+.quote-sec .lead{color:rgba(255,255,255,.72);max-width:40ch}
+.contact{list-style:none;margin-top:40px;display:grid;gap:4px}
+.contact li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.contact svg{width:22px;height:22px;flex:none;color:var(--agua);margin-top:2px}
+.contact small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.contact a:hover{color:var(--agua2)}
+form{background:rgba(255,255,255,.05);border:1px solid rgba(155,233,246,.16);border-radius:26px;padding:clamp(24px,3vw,40px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.f{display:block;margin-bottom:18px}
+label.f>span,.f-legend{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(6,18,31,.6);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 15px;transition:border .3s,box-shadow .3s}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239be9f6' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--agua);box-shadow:0 0 0 4px rgba(68,211,236,.16)}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:14px;transition:all .3s}
+.chips input:checked+span{background:var(--agua);color:var(--noche);border-color:var(--agua)}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(68,211,236,.4)}
+form .btn{width:100%;justify-content:center;padding:17px}
+.f-foot{font-size:12.5px;color:rgba(255,255,255,.5);margin-top:12px;text-align:center}
+
+/* footer */
+footer.site{background:#040c15;color:rgba(255,255,255,.6);padding:46px 0;font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer.site .demo{font-size:12.5px;opacity:.65}
+
+/* barra móvil */
+.mbar{display:none}
+
+@media (max-width:1020px){
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .nav.open{background:rgba(6,18,31,.97)}
+  .nav.open ul{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,18,31,.97);padding:10px 24px 26px}
+  .nav.open ul a{display:block;padding:14px 0;font-size:18px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){padding-left:0;border-left:0}
+  .fact:nth-child(n+3){margin-top:22px}
+  .turnkey .wrap,.q-grid{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 36px)}
+  .nav .wrap{height:66px}
+  .brand b{font-size:21px}.brand svg{width:34px;height:34px}
+  .hero{min-height:600px}
+  .hero-media img{object-position:72% 60%}
+  .hero::before{background:linear-gradient(180deg,rgba(6,18,31,.55) 0%,rgba(6,18,31,.1) 30%,rgba(6,18,31,.75) 62%,rgba(6,18,31,.96) 100%)}
+  .hero h1{font-size:clamp(48px,14vw,64px);margin:16px 0 18px}
+  .hero-cta .btn{flex:1;justify-content:center;padding:14px 14px;white-space:nowrap;font-size:14.5px}
+  .hero-meta{gap:18px 26px;margin-top:30px;font-size:13px}
+  .hero-tag,.scroll-cue{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact{padding:20px 14px 0 0}
+  .fact+.fact{padding-left:14px}
+  .fact:nth-child(3){padding-left:0}
+  /* proyectos sin pin: scroll horizontal nativo */
+  .projects{padding:80px 0 70px}
+  .projects-pin{height:auto}
+  .projects-sticky{position:static;height:auto;overflow:visible}
+  .projects-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .counter{display:none}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 6px;gap:14px;scrollbar-width:none;transform:none!important}
+  .track::-webkit-scrollbar{display:none}
+  .card,.card.tall{width:82vw;height:108vw;max-height:520px;scroll-snap-align:center;border-radius:18px}
+  .card img{transform:none}
+  .bar{display:none}
+  /* proceso apilado */
+  .process-grid{grid-template-columns:1fr}
+  .process-visual{display:none}
+  .step{opacity:1;padding:34px 0}
+  .step .mobile-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:22px}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;gap:10px;transform:translateY(130%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{flex:1;justify-content:center;padding:14px 12px;font-size:14.5px}
+  .mbar .btn-ghost{background:rgba(6,18,31,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  footer.site{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .in,.rv{opacity:1;transform:none}
+  .manifest h2 .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Di Gennaro Piscinas & Hogar, inicio">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="#9be9f6" stroke-width="1.2"/>
+        <path d="M20 6.5c2.6 3.6 4 6 4 8a4 4 0 0 1-8 0c0-2 1.4-4.4 4-8z" fill="#44d3ec"/>
+        <path d="M6 24c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 4-2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 29c2.6 0 2.6-1.7 5.2-1.7S15.8 29 18.4 29s2.6-1.7 5.2-1.7S26.2 29 28.8 29s2.6-1.7 3.2-1.7" stroke="#44d3ec" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span><b>Di Gennaro</b><small>Piscinas &amp; Hogar</small></span>
+    </a>
+    <ul id="menu">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#llave-en-mano">Llave en mano</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#presupuesto">Presupuesto</a></li>
+    </ul>
+    <a class="btn btn-agua" href="#presupuesto">Pedir presupuesto</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Portada">
+    <div class="hero-media" id="heroMedia">
+      <img src="img/noche-deck-luna.jpg" alt="Piscina instalada por Di Gennaro, iluminada de noche junto a un deck de madera con luces colgantes y la luna llena detrás del cerco" fetchpriority="high">
+    </div>
+    <div class="caustics"></div>
+    <div class="wrap hero-in">
+      <div class="eyebrow in d1">Piscinas llave en mano · Costa uruguaya</div>
+      <h1 class="in d2">Tu piscina, <em>lista para estrenar.</em></h1>
+      <p class="lead in d3">Diseño, instalación y entrega completa. Vos disfrutás, nosotros nos encargamos de todo.</p>
+      <div class="hero-cta in d4">
+        <a href="#presupuesto" class="btn btn-agua">Pedir presupuesto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#proyectos" class="btn btn-ghost">Ver instalaciones</a>
+      </div>
+      <div class="hero-meta in d5">
+        <div><b><span class="stars">★★★★★</span> 5,0</b>44 opiniones en Google</div>
+        <div><b>Ciudad de la Costa</b>Canelones, Uruguay</div>
+        <div><b>Zonas costeras</b>de todo el Uruguay</div>
+      </div>
+    </div>
+    <div class="hero-tag">Instalación real · Di Gennaro</div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <!-- MANIFIESTO -->
+  <section class="manifest" id="nosotros">
+    <div class="wrap">
+      <div class="eyebrow rv">Hogares con piscina</div>
+      <h2 id="manifestText">Una piscina no es una obra: es el lugar donde tu casa empieza a vivir el verano. <em>Diseño, experiencia y confianza.</em></h2>
+      <div class="facts">
+        <div class="fact rv"><b>5,0</b><span>de calificación en Google, con 44 opiniones</span></div>
+        <div class="fact rv l2"><b>10 años</b><span>de garantía en la piscina</span></div>
+        <div class="fact rv l3"><b>Llave en mano</b><span>de la excavación a la primera zambullida</span></div>
+        <div class="fact rv l4"><b>Pocas obras</b><span>por mes, para cuidar cada instalación</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="projects" id="proyectos">
+    <div class="projects-pin" id="projPin">
+      <div class="projects-sticky">
+        <div class="wrap projects-head">
+          <div>
+            <div class="eyebrow">Proyectos entregados</div>
+            <h2>Patios que ahora <em>tienen agua.</em></h2>
+          </div>
+          <p>Fotos reales de instalaciones de Di Gennaro: de día, de noche, con deck, con jardín o al lado del parrillero.</p>
+          <div class="counter" id="counter">01 / 06</div>
+        </div>
+        <div class="track" id="track">
+          <figure class="card">
+            <img src="img/hamaca-costa.jpg" alt="Piscina turquesa con borde de piedra, jardín con gramíneas y parrillero, vista desde una hamaca paraguaya" loading="lazy">
+            <figcaption><small>Jardín costero</small><b>Entre la hamaca y el parrillero</b><span>Borde de piedra, pasto hasta el agua y vegetación que acompaña.</span></figcaption>
+          </figure>
+          <figure class="card tall">
+            <img src="img/noche-manta.jpg" alt="Piscina iluminada de noche con la manta térmica a medio desplegar" loading="lazy">
+            <figcaption><small>Noche</small><b>Luz bajo el agua y manta térmica</b></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="img/patio-enrollador.jpg" alt="Piscina rectangular terminada en un jardín amplio, con enrollador de manta térmica en el borde" loading="lazy">
+            <figcaption><small>Jardín amplio</small><b>Con enrollador y manta</b><span>Lista para usar más meses del año y con menos mantenimiento.</span></figcaption>
+          </figure>
+          <figure class="card tall">
+            <img src="img/noche-baranda.jpg" alt="Pasamanos de acero inoxidable sobre una piscina iluminada en verde de noche" loading="lazy">
+            <figcaption><small>Detalle</small><b>Pasamanos de acero inox</b></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="img/detalle-escalon.jpg" alt="Detalle del escalón de acceso dentro de la piscina y el borde de piedra" loading="lazy">
+            <figcaption><small>Terminación</small><b>Escalón de acceso integrado</b><span>Borde de piedra y escalinata cómoda para entrar al agua.</span></figcaption>
+          </figure>
+          <div class="card end">
+            <b>¿El próximo patio es el tuyo?</b>
+            <p>Contanos medidas, zona y tipo de terreno, y te asesoramos sin compromiso.</p>
+            <a href="#presupuesto" class="btn btn-agua" style="align-self:flex-start">Pedir presupuesto</a>
+          </div>
+        </div>
+        <div class="wrap"><div class="bar"><i id="bar"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="process" id="proceso">
+    <div class="wrap process-grid">
+      <div class="process-visual" id="pVisual" aria-hidden="true">
+        <span class="stamp" id="pStamp"><i>01</i> · Asesoramiento</span>
+        <img class="on" src="img/hamaca-costa.jpg" alt="">
+        <img src="img/excavacion.jpg" alt="">
+        <img src="img/cascos-sol.jpg" alt="">
+        <img src="img/detalle-escalon.jpg" alt="">
+        <img src="img/patio-enrollador.jpg" alt="">
+      </div>
+      <div>
+        <div class="eyebrow rv">Cómo trabajamos</div>
+        <h2 class="rv l2">Del pozo al primer chapuzón.</h2>
+        <p class="intro rv l3">Un mismo equipo acompaña cada etapa, para que no tengas que coordinar a nadie más.</p>
+        <div class="steps">
+          <article class="step on" data-i="0" data-l="Asesoramiento">
+            <img class="mobile-img" src="img/hamaca-costa.jpg" alt="Piscina terminada en un jardín costero" loading="lazy">
+            <div class="n">01</div>
+            <h3>Asesoramiento y visita</h3>
+            <p>Escuchamos qué buscás, vemos el lugar y te recomendamos la medida y el equipamiento que mejor se adaptan a tu patio y a tu terreno.</p>
+          </article>
+          <article class="step" data-i="1" data-l="Excavación">
+            <img class="mobile-img" src="img/excavacion.jpg" alt="Equipo de Di Gennaro dentro de la excavación de una piscina" loading="lazy">
+            <div class="n">02</div>
+            <h3>Excavación y preparación</h3>
+            <p>Marcamos, excavamos y preparamos la base. También trabajamos en suelos de arena, habituales en la zona costera.</p>
+          </article>
+          <article class="step" data-i="2" data-l="Colocación">
+            <img class="mobile-img" src="img/cascos-sol.jpg" alt="Piscinas prefabricadas listas para instalar" loading="lazy">
+            <div class="n">03</div>
+            <h3>Colocación de la piscina</h3>
+            <p>Llevamos la piscina hasta tu casa, la nivelamos y la colocamos con el cuidado que pide una instalación pensada para durar.</p>
+          </article>
+          <article class="step" data-i="3" data-l="Terminaciones">
+            <img class="mobile-img" src="img/detalle-escalon.jpg" alt="Borde y escalón terminados" loading="lazy">
+            <div class="n">04</div>
+            <h3>Equipamiento y terminaciones</h3>
+            <p>Filtrado, conexiones, borde y los opcionales que elijas: bomba de calor, clorador salino, manta térmica y más.</p>
+          </article>
+          <article class="step" data-i="4" data-l="Entrega">
+            <img class="mobile-img" src="img/patio-enrollador.jpg" alt="Piscina entregada con enrollador de manta térmica" loading="lazy">
+            <div class="n">05</div>
+            <h3>Entrega y acompañamiento</h3>
+            <p>Te enseñamos el mantenimiento y quedamos a disposición después de la entrega, para lo que necesites.</p>
+            <span class="note">Según sus clientes, muchas obras quedan listas en menos de una semana.</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LLAVE EN MANO -->
+  <section class="turnkey" id="llave-en-mano">
+    <div class="turnkey-bg" id="tkBg"><img src="img/noche-deck-luna.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow rv">Llave en mano</div>
+        <h2 class="rv l2">Totalmente equipada, <em>lista desde el día uno.</em></h2>
+        <p class="lead rv l3">Una piscina pensada para disfrutar todo el año. Elegís el equipamiento y nosotros lo dejamos instalado y funcionando.</p>
+        <div class="hero-cta rv l4"><a href="#presupuesto" class="btn btn-agua">Armar mi piscina</a></div>
+      </div>
+      <div>
+        <ul class="kit">
+          <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><div><b>Bomba de calor</b><span>Agua templada más meses del año</span></div></li>
+          <li class="rv l2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3.5 4.6 5.5 7.8 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 10.8 8.5 7.6 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2"/></svg><div><b>Clorador salino</b><span>Agua cristalina con menos químicos</span></div></li>
+          <li class="rv l3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="6" rx="3"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div><b>Enrollador + manta térmica</b><span>Conserva el calor y protege el agua</span></div></li>
+          <li class="rv l4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 21V8a4 4 0 0 1 8 0M17 21V8"/><path d="M7 13h10M7 17h10"/></svg><div><b>Pasamanos de acero inox</b><span>Acceso seguro y prolijo</span></div></li>
+          <li class="rv l4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>Control desde el celular</b><span>Manejá el equipo estés donde estés</span></div></li>
+        </ul>
+        <p class="kit-note rv">También: revestimiento de poliuretano. Consultá precios y combinaciones vigentes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIONES -->
+  <section class="reviews" id="opiniones">
+    <div class="wrap">
+      <div class="reviews-head">
+        <div>
+          <div class="eyebrow rv">Opiniones en Google</div>
+          <h2 class="rv l2">Lo que cuentan quienes ya se tiraron al agua.</h2>
+        </div>
+        <div class="score rv l3"><b>5,0</b><div><span class="stars">★★★★★</span><span style="display:block">44 opiniones</span></div></div>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote rv">
+          <p>“Un trabajo llave en mano con todo tal cual lo prometido. Al terminar nos enseñaron todo lo referente al mantenimiento.”</p>
+          <footer><i>R</i><div><b>Ricardo B.</b>Opinión en Google</div></footer>
+        </blockquote>
+        <blockquote class="quote rv l2">
+          <p>“Desde el primer momento nos dieron muy buen servicio y respuesta rápida. Quedamos muy conformes con el resultado.”</p>
+          <footer><i>D</i><div><b>Diego I.</b>Opinión en Google</div></footer>
+        </blockquote>
+        <blockquote class="quote rv l3">
+          <p>“Luego de varios meses de búsqueda para poder realizar el sueño de la piscina… encontré a Di Gennaro.”</p>
+          <footer><i>C</i><div><b>Carlos T.</b>Opinión en Google</div></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESUPUESTO -->
+  <section class="quote-sec" id="presupuesto">
+    <div class="wrap q-grid">
+      <div>
+        <div class="eyebrow rv">Presupuesto sin compromiso</div>
+        <h2 class="rv l2">Contanos tu patio, <em>te armamos la piscina.</em></h2>
+        <p class="lead rv l3">Completá lo que sepas y te respondemos con una propuesta a medida. Tomamos pocas obras por mes: consultá fechas disponibles.</p>
+        <ul class="contact rv l4">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><small>Teléfono</small><a href="tel:+59895415547">095 415 547</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>Correo</small><a href="mailto:info@digennaropiscinas.com">info@digennaropiscinas.com</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/piscinas_hogar_digennaro/" target="_blank" rel="noopener">@piscinas_hogar_digennaro</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><small>Base y zonas</small>Ciudad de la Costa, Canelones · Montevideo, Canelones, Maldonado y zonas costeras</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Horario</small>Lunes a sábado de 8 a 18 h</div></li>
+        </ul>
+      </div>
+      <form id="qForm" class="rv l2" novalidate>
+        <div class="f-row">
+          <label class="f"><span>Nombre</span><input name="nombre" autocomplete="name" placeholder="Tu nombre"></label>
+          <label class="f"><span>Zona / barrio</span><input name="zona" placeholder="Ej.: Solymar, Atlántida"></label>
+        </div>
+        <div class="f-row">
+          <label class="f"><span>Medida aproximada</span>
+            <select name="medida">
+              <option>6 × 3 m</option><option>8 × 4 m</option><option>Otra medida</option><option selected>Todavía no sé</option>
+            </select></label>
+          <label class="f"><span>Tipo de terreno</span>
+            <select name="terreno">
+              <option>Arena</option><option>Tierra / césped</option><option selected>No sé</option>
+            </select></label>
+        </div>
+        <span class="f-legend">Equipamiento que te interesa</span>
+        <div class="chips">
+          <label><input type="checkbox" name="extra" value="Bomba de calor"><span>Bomba de calor</span></label>
+          <label><input type="checkbox" name="extra" value="Clorador salino"><span>Clorador salino</span></label>
+          <label><input type="checkbox" name="extra" value="Enrollador + manta térmica"><span>Enrollador + manta</span></label>
+          <label><input type="checkbox" name="extra" value="Pasamanos de acero inox"><span>Pasamanos inox</span></label>
+          <label><input type="checkbox" name="extra" value="Revestimiento de poliuretano"><span>Poliuretano</span></label>
+        </div>
+        <label class="f"><span>Contanos un poco más</span><textarea name="msg" placeholder="Fechas, tamaño del patio, si ya tenés deck o parrillero…"></textarea></label>
+        <button class="btn btn-agua" type="submit">Enviar consulta por WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="f-foot">Se abre WhatsApp con tu consulta lista para enviar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="brand"><span><b>Di Gennaro</b><small>Piscinas &amp; Hogar</small></span></div>
+    <div>Ciudad de la Costa, Canelones · <a href="tel:+59895415547">095 415 547</a></div>
+    <div class="demo">Propuesta de diseño preparada por Digital Builders. No es el sitio oficial de Di Gennaro Piscinas &amp; Hogar.</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-ghost" href="tel:+59895415547">Llamar</a>
+  <a class="btn btn-agua" href="#presupuesto">Pedir presupuesto</a>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = $('#nav'), prog = $('#progress'), mbar = $('#mbar');
+
+  // menú móvil
+  $('#menuBtn').addEventListener('click', e => {
+    const open = nav.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', open);
+  });
+  $$('#menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // manifiesto palabra por palabra
+  const mt = $('#manifestText');
+  const wrapWords = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s); }
+        });
+        n.replaceWith(frag);
+      } else wrapWords(n);
+    });
+  };
+  wrapWords(mt);
+  const words = $$('#manifestText .w');
+
+  // reveals
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  // proceso
+  const steps = $$('.step'), pImgs = $$('#pVisual img'), stamp = $('#pStamp');
+  let cur = 0;
+  const setStep = i => {
+    if (i === cur) return; cur = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    pImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    stamp.innerHTML = '<i>0' + (i + 1) + '</i> · ' + steps[i].dataset.l;
+  };
+
+  const heroMedia = $('#heroMedia'), pin = $('#projPin'), track = $('#track'), bar = $('#bar'), counter = $('#counter'), tkBg = $('#tkBg');
+  const cards = $$('#track .card');
+  const isDesk = () => innerWidth > 760;
+
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    nav.classList.toggle('solid', y > 40);
+    mbar.classList.toggle('show', y > vh * .7 && document.querySelector('#presupuesto').getBoundingClientRect().top > vh * .6);
+
+    if (!reduce && y < vh * 1.2) heroMedia.style.transform = 'translate3d(0,' + (y * .28).toFixed(1) + 'px,0)';
+
+    // manifiesto
+    const r = mt.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .55)));
+    const n = Math.round(p * words.length);
+    words.forEach((w, k) => w.classList.toggle('on', k < n || reduce));
+
+    // proyectos horizontales
+    if (isDesk()) {
+      const pr = pin.getBoundingClientRect();
+      const total = pin.offsetHeight - vh;
+      const t = Math.min(1, Math.max(0, -pr.top / total));
+      const dist = track.scrollWidth - innerWidth + Math.max(24, (innerWidth - 1240) / 2);
+      track.style.transform = 'translate3d(' + (-t * dist).toFixed(1) + 'px,0,0)';
+      bar.style.transform = 'scaleX(' + t + ')';
+      const idx = Math.min(cards.length, Math.floor(t * cards.length * .999) + 1);
+      counter.textContent = String(idx).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+      cards.forEach(c => {
+        const im = c.querySelector('img'); if (!im) return;
+        const cr = c.getBoundingClientRect();
+        const off = (cr.left + cr.width / 2 - innerWidth / 2) / innerWidth;
+        im.style.transform = 'scale(1.12) translate3d(' + (off * -6).toFixed(2) + '%,0,0)';
+      });
+    } else {
+      track.style.transform = '';
+    }
+
+    // pasos
+    if (isDesk()) {
+      let best = 0, bd = 1e9;
+      steps.forEach((s, k) => { const sr = s.getBoundingClientRect(); const d = Math.abs(sr.top + sr.height / 2 - vh * .5); if (d < bd) { bd = d; best = k; } });
+      setStep(best);
+    }
+
+    // llave en mano parallax
+    const tr = tkBg.parentElement.getBoundingClientRect();
+    if (!reduce && tr.bottom > 0 && tr.top < vh) tkBg.style.transform = 'translate3d(0,' + ((tr.top + tr.height / 2 - vh / 2) * -.12).toFixed(1) + 'px,0)';
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  // formulario → WhatsApp
+  $('#qForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const extras = f.getAll('extra');
+    const lines = [
+      'Hola Di Gennaro, quiero pedir presupuesto para una piscina.',
+      f.get('nombre') && 'Nombre: ' + f.get('nombre'),
+      f.get('zona') && 'Zona: ' + f.get('zona'),
+      'Medida: ' + f.get('medida'),
+      'Terreno: ' + f.get('terreno'),
+      extras.length && 'Me interesa: ' + extras.join(', '),
+      f.get('msg') && f.get('msg')
+    ].filter(Boolean).join('\n');
+    window.open('https://wa.me/59895415547?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
